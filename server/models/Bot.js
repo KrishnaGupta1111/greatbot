@@ -4,7 +4,7 @@ const botSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     name: { type: String, required: true, trim: true, maxlength: 100 },
     description: { type: String, default: "", trim: true, maxlength: 500 },
-    avatar: { type: String, dedault: "/character_1.png" },
+    avatar: { type: String, default: "/character_1.png" },
     instructions: { type: String, default: "", maxlength: 6000 },
     enabledTools: {
         webSearch: { type: Boolean, default: true },

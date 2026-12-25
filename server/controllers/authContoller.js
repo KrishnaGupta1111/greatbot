@@ -11,7 +11,7 @@ export async function signup(req, res) {
     }
 
     if (!password) {
-        return res.status(401).json({ error: "Passowrd is required" })
+        return res.status(401).json({ error: "Password is required" })
     }
 
     const passwordHash = await bcrypt.hash(password, 10);

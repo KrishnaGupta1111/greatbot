@@ -8,7 +8,7 @@ botRouter.use(requireAuth)
 
 botRouter.get("/", listBots);
 botRouter.post("/", createBot);
-botRouter.get(":/id", getBot);
+botRouter.get("/:id", getBot);
 botRouter.delete("/:id", deleteBot);
 
 export default botRouter

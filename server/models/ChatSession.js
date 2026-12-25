@@ -21,7 +21,7 @@ const chatMessageSchema = new mongoose.Schema({
 
 const chatSessionSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    botId: { type: mon.Schema.Types.ObjectId, ref: "Bot", default: null },
+    botId: { type: mongoose.Schema.Types.ObjectId, ref: "Bot", default: null },
     messages: { type: [chatMessageSchema], default: [] }
 }, { timestamps: true })
 
