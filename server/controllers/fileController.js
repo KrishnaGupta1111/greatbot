@@ -25,7 +25,7 @@ export async function downloadFile(req, res) {
     res.set({
         "Content-Type": fileRecord.mimeType || "application/octet-stream",
         "Content-Length": buffer.length,
-        "Content-Diposition": buildContentDisposition(downloadName, inline),
+        "Content-Disposition": buildContentDisposition(downloadName, inline),
         "X-Content-Type-Options": "nosniff",
     }).send(buffer);
 }

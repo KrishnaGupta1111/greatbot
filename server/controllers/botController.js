@@ -18,7 +18,7 @@ export async function getBot(req, res) {
 export async function createBot(req, res) {
 
     const { userId, ...body } = req.body;
-    const bot = await Bot.create({ userId: req.user._id, ...req.body });
+    const bot = await Bot.create({ userId: req.user._id, ...body });
     res.json({ bot });
 }
 

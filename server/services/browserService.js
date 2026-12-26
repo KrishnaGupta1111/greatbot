@@ -34,7 +34,7 @@ export async function createBrowserSession() {
     let liveViewUrl = "";
 
     try {
-        browser = await browserbase.launch({ apiKey, ...Browserbase(projectId ? { projectId } : {}), browserSettings: { blockAds: true, solveCaptchas: true, recordSession: true, logSession: true } });
+        browser = await browserbase.launch({ apiKey, ...(projectId ? { projectId } : {}), browserSettings: { blockAds: true, solveCaptchas: true, recordSession: true, logSession: true } });
         if (browser.sessionId) {
             const debug = await bb.sessions.debug(browser.sessionId).catch(() => null)
             liveViewUrl = debug?.debuggerFullscreenUrl || debug?.debuggerUrl || "";
@@ -114,13 +114,15 @@ export async function browserExtractText(session) {
                     })).filter((l) => l.href.startsWith("http://") || l.href.startsWith("https://")).slice(0, 20);
 
                     return { title, text, links }
-                })
+                }
+            });
             if (data.text || data.title)
                 break;
         } catch {
             await page.waitForTimeout(500).catch(() => { });
         }
     }
+
     const truncatedText = truncateText(data.text, 3500, "characters")
 
     return {
